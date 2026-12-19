@@ -47,7 +47,7 @@ h1 {
   background: rgba(255,255,255,0.1);
   padding: 22px 15px;
   border-radius: 18px;
-  margin: 25px 0;
+  margin: 25px 0 15px;
 }
 
 .label {
@@ -66,6 +66,19 @@ h1 {
   font-size: 16px;
   line-height: 1.7;
   color: #ffe3f1;
+}
+
+/* Viewing tip hidden until song reveal */
+
+#viewing-tip {
+  display: none;
+  font-size: 12px;
+  color: #f5d6eb;
+  line-height: 1.8;
+  margin: 20px 5px;
+  padding: 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
 }
 
 button {
@@ -124,9 +137,11 @@ button:hover {
 
   <div class="song-card">
 
-    <div class="label">YOUR STAY SURPRISE</div>
+    <div class="label">
+      YOUR STAY SURPRISE
+    </div>
 
-    <div id="song">
+    <div id="song" aria-live="polite">
       Ready for your surprise?
     </div>
 
@@ -137,35 +152,46 @@ button:hover {
 
   </div>
 
+  <!-- Viewing tip appears after song reveal -->
+
+  <div id="viewing-tip">
+
+    🎬 For the best experience, rotate your phone
+    sideways for fullscreen magic! ✨
+
+    <br><br>
+
+    💕 A little patience, STAY! YouTube ads
+    may appear before your song begins.
+
+  </div>
+
+  <!-- Random song button -->
+
   <button id="reveal" onclick="randomSong()">
     🎲 Reveal My Song
   </button>
 
-<a id="play"
+  <!-- Direct video link -->
+
+  <a id="play"
      target="_blank"
      rel="noopener noreferrer">
     ▶ Play My Song
   </a>
 
-  <p style="
-    font-size: 12px;
-    color: #f5d6eb;
-    line-height: 1.8;
-    margin-top: 20px;
-  ">
-    🎬 For the best experience, rotate your phone
-    sideways for fullscreen magic! ✨
-    <br><br>
-    💕 A little patience, STAY! YouTube ads
-    may appear before your song begins.
-  </p>
-
   <div class="footer">
+
     Eight stars. One universe. Endless music. ✨
+
     <br><br>
+
     Made with love, for STAY ♡
+
     <br>
+
     Unofficial fan-made music gift
+
   </div>
 
 </div>
@@ -272,6 +298,8 @@ function randomSong() {
 
   let index;
 
+  // Prevent the same song appearing twice in a row
+
   do {
     index = Math.floor(Math.random() * songs.length);
   } while (
@@ -283,20 +311,33 @@ function randomSong() {
 
   const selected = songs[index];
 
+  // Display selected song
+
   document.getElementById("song").textContent =
     selected.title;
+
+  // Display personalized STAY message
 
   document.getElementById("message").textContent =
     selected.message;
 
+  // Show fullscreen and ad notice
+
+  document.getElementById("viewing-tip").style.display =
+    "block";
+
+  // Set direct YouTube video link
+
   const play = document.getElementById("play");
 
-play.href =
-  "https://www.youtube.com/embed/" +
-  selected.video +
-  "?autoplay=1&fs=1";
+  play.href =
+    "https://www.youtube.com/watch?v=" +
+    selected.video +
+    "&autoplay=1";
 
   play.style.display = "block";
+
+  // Update reveal button
 
   document.getElementById("reveal").textContent =
     "🎲 Discover Another Song";
