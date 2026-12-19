@@ -278,9 +278,10 @@ function randomSong() {
 
   const play = document.getElementById("play");
 
-  play.href =
-    "https://www.youtube.com/watch?v=" +
-    selected.video;
+play.href =
+  "https://www.youtube.com/embed/" +
+  selected.video +
+  "?autoplay=1&fs=1";
 
   play.style.display = "block";
 
