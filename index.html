@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAY Music Box</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #171126, #533264);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: grid;
+  place-items: center;
+}
+
+.box {
+  width: min(85%, 400px);
+  padding: 25px;
+  background: #ffffff15;
+  border-radius: 25px;
+}
+
+h1 { color: #ffc0df; }
+
+button {
+  background: #ffb6d8;
+  color: #241329;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#song {
+  margin: 25px 0;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+#play {
+  display: none;
+  color: white;
+  margin: 20px;
+  font-size: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <div style="font-size:45px">🐺🐥🎵</div>
+
+  <h1>STAY Music Box</h1>
+
+  <p>A little musical surprise, just for you 💕</p>
+
+  <div id="song">Ready for your surprise?</div>
+
+  <button onclick="randomSong()">
+    🎲 Reveal My Song
+  </button>
+
+  <br>
+
+  <a id="play" target="_blank" rel="noopener noreferrer">
+    ▶ Play Full Song
+  </a>
+
+  <p style="font-size:12px;margin-top:35px">
+    Made with love for STAY ♡
+  </p>
+</div>
+
+<script>
+const songs = [
+  "God's Menu",
+  "MANIAC",
+  "S-Class",
+  "LALALALA",
+  "Chk Chk Boom",
+  "CASE 143",
+  "Thunderous",
+  "Back Door",
+  "MIROH",
+  "Hellevator"
+];
+
+function randomSong() {
+  const song = songs[Math.floor(Math.random() * songs.length)];
+
+  document.getElementById("song").textContent = song;
+
+  const link = document.getElementById("play");
+
+  link.href = "https://www.youtube.com/results?search_query=" +
+    encodeURIComponent("Stray Kids " + song + " official music video");
+
+  link.style.display = "inline-block";
+}
+</script>
+
+</body>
+</html>
