@@ -3,9 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STAY Music Box</title>
+
+<title>STAY Music Box 💕</title>
 
 <style>
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -15,16 +20,53 @@ body {
   text-align: center;
   display: grid;
   place-items: center;
+  padding: 20px;
 }
 
 .box {
-  width: min(85%, 400px);
-  padding: 25px;
-  background: #ffffff15;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 22px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.2);
   border-radius: 25px;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
 }
 
-h1 { color: #ffc0df; }
+h1 {
+  color: #ffc0df;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #f5d6eb;
+  line-height: 1.6;
+}
+
+.song-card {
+  background: rgba(255,255,255,0.1);
+  padding: 22px 15px;
+  border-radius: 18px;
+  margin: 25px 0;
+}
+
+.label {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ffc0df;
+}
+
+#song {
+  font-size: 25px;
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+#message {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #ffe3f1;
+}
 
 button {
   background: #ffb6d8;
@@ -35,19 +77,34 @@ button {
   font-size: 17px;
   font-weight: bold;
   cursor: pointer;
+  width: 100%;
 }
 
-#song {
-  margin: 25px 0;
-  font-size: 23px;
-  font-weight: bold;
+button:hover {
+  background: #ffd0e6;
 }
 
 #play {
   display: none;
-  color: white;
-  margin: 20px;
-  font-size: 18px;
+  background: white;
+  color: #241329;
+  padding: 15px;
+  border-radius: 30px;
+  margin-top: 15px;
+  font-size: 17px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#play:hover {
+  background: #ffe3f1;
+}
+
+.footer {
+  font-size: 12px;
+  margin-top: 35px;
+  color: #f5d6eb;
+  line-height: 1.7;
 }
 </style>
 </head>
@@ -55,55 +112,183 @@ button {
 <body>
 
 <div class="box">
-  <div style="font-size:45px">🐺🐥🎵</div>
+
+  <div style="font-size:45px">🐺🐥🎵✨</div>
 
   <h1>STAY Music Box</h1>
 
-  <p>A little musical surprise, just for you 💕</p>
+  <p class="subtitle">
+    A little musical surprise,<br>
+    just for you 💕
+  </p>
 
-  <div id="song">Ready for your surprise?</div>
+  <div class="song-card">
 
-  <button onclick="randomSong()">
+    <div class="label">YOUR STAY SURPRISE</div>
+
+    <div id="song">
+      Ready for your surprise?
+    </div>
+
+    <div id="message">
+      Somewhere in the STAY universe,
+      a special song is waiting for you. 💜
+    </div>
+
+  </div>
+
+  <button id="reveal" onclick="randomSong()">
     🎲 Reveal My Song
   </button>
 
-  <br>
-
-  <a id="play" target="_blank" rel="noopener noreferrer">
-    ▶ Play Full Song
+  <a id="play"
+     target="_blank"
+     rel="noopener noreferrer">
+    ▶ Play My Song
   </a>
 
-  <p style="font-size:12px;margin-top:35px">
-    Made with love for STAY ♡
-  </p>
+  <div class="footer">
+    Eight stars. One universe. Endless music. ✨
+    <br><br>
+    Made with love, for STAY ♡
+    <br>
+    Unofficial fan-made music gift
+  </div>
+
 </div>
 
 <script>
+
 const songs = [
-  "God's Menu",
-  "MANIAC",
-  "S-Class",
-  "LALALALA",
-  "Chk Chk Boom",
-  "CASE 143",
-  "Thunderous",
-  "Back Door",
-  "MIROH",
-  "Hellevator"
+
+  {
+    title: "God's Menu",
+    video: "TQTlCHxyuu8",
+    message:
+      "You are one of a kind, STAY! 🍜✨ " +
+      "Never be afraid to bring your own flavour " +
+      "into the world."
+  },
+
+  {
+    title: "MANIAC",
+    video: "OvioeS1ZZ7o",
+    message:
+      "Stay wonderfully weird! 💜 " +
+      "The world is more interesting " +
+      "because you're unapologetically you."
+  },
+
+  {
+    title: "S-Class",
+    video: "JsOOis4bBFg",
+    message:
+      "You're a five-star masterpiece! ⭐ " +
+      "Never dim your light just to fit in. " +
+      "You were born to shine."
+  },
+
+  {
+    title: "LALALALA",
+    video: "dBDkYofMUs4",
+    message:
+      "Let the music carry your worries away! 🎶 " +
+      "Dance through the chaos and find " +
+      "your own beautiful rhythm."
+  },
+
+  {
+    title: "Chk Chk Boom",
+    video: "0P0aQreFs8w",
+    message:
+      "Boom! 💥 Your moment has arrived! " +
+      "Be bold, dream big, and make " +
+      "every heartbeat count."
+  },
+
+  {
+    title: "CASE 143",
+    video: "jYSlpC6Ud2A",
+    message:
+      "Sending you 143 reasons to smile! 💕 " +
+      "Somewhere in this big world, " +
+      "your STAY family is cheering for you."
+  },
+
+  {
+    title: "Thunderous",
+    video: "EaswWiwMVs8",
+    message:
+      "Let your voice thunder! ⚡ " +
+      "Never let anyone silence " +
+      "the extraordinary person you are."
+  },
+
+  {
+    title: "Back Door",
+    video: "X-uJtV8ScYk",
+    message:
+      "Welcome to our little STAY universe! 🚪💜 " +
+      "There's always a place for you here. " +
+      "Come as you are."
+  },
+
+  {
+    title: "MIROH",
+    video: "Dab4EENTW5I",
+    message:
+      "Every great adventure begins " +
+      "with a little courage! 🌟 " +
+      "Keep exploring. Your next wonder awaits."
+  },
+
+  {
+    title: "Hellevator",
+    video: "AdfIfFGCqgo",
+    message:
+      "Even the hardest climb leads somewhere. 🌈 " +
+      "Keep going, STAY. " +
+      "Your story is still unfolding."
+  }
+
 ];
 
+let previousSong = -1;
+
 function randomSong() {
-  const song = songs[Math.floor(Math.random() * songs.length)];
 
-  document.getElementById("song").textContent = song;
+  let index;
 
-  const link = document.getElementById("play");
+  do {
+    index = Math.floor(Math.random() * songs.length);
+  } while (
+    songs.length > 1 &&
+    index === previousSong
+  );
 
-  link.href = "https://www.youtube.com/results?search_query=" +
-    encodeURIComponent("Stray Kids " + song + " official music video");
+  previousSong = index;
 
-  link.style.display = "inline-block";
+  const selected = songs[index];
+
+  document.getElementById("song").textContent =
+    selected.title;
+
+  document.getElementById("message").textContent =
+    selected.message;
+
+  const play = document.getElementById("play");
+
+  play.href =
+    "https://www.youtube.com/watch?v=" +
+    selected.video;
+
+  play.style.display = "block";
+
+  document.getElementById("reveal").textContent =
+    "🎲 Discover Another Song";
+
 }
+
 </script>
 
 </body>
